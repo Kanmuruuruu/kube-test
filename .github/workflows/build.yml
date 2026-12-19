@@ -3,7 +3,7 @@ name: build-and-deploy
 on:
   push:
     branches: [main]
-    paths: ["app/**"]
+    paths: ["src/**", "Dockerfile", "package.json", "bun.lock"]
   workflow_dispatch:          # permet de le lancer à la main depuis l'onglet Actions
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: ./app
+          context: .
           push: true
           tags: ${{ env.IMAGE }}:${{ github.sha }}
           build-args: APP_VERSION=${{ github.sha }}
