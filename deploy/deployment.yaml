@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: mon-app
-          image: ghcr.io/kanmuruuruu/kube-test:4d6b5eb600737e3641b5a5a9f6bf86e476420f8c
+          image: ghcr.io/kanmuruuruu/kube-test:17fdddf00c6f991a4328653d74aec4cdb3821406
           ports:
             - containerPort: 3000
           env:
